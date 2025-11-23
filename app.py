@@ -7,12 +7,12 @@ from tensorflow.keras.preprocessing.sequence import pad_sequences
 from keras.models import load_model
 
 #load the pretrained LSTM model
-model = load_model(r"C:\Users\Localhost\Documents\Personal\Python\annclassification\LSTM_RNN\lstm_word_prediction_model.h5")
+model = load_model("lstm_word_prediction_model.h5")
 #model.summary()
 
 #load the tokenizer
 import pickle
-with open(r"C:\Users\Localhost\Documents\Personal\Python\annclassification\LSTM_RNN\tokenizer.pickle", "rb") as handle:
+with open("tokenizer.pickle", "rb") as handle:
     tokenizer = pickle.load(handle)
 
 #helper function to predict the next word
@@ -40,4 +40,5 @@ if st.button("Predict Next Word"):
     max_sequence_len = model.input_shape[1] + 1
     next_word = predict_next_word(model, tokenizer, input_text, max_sequence_len)
     st.write(f'Predicted Next Word: **{next_word}**')
+
 
